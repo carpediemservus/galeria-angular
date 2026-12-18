@@ -28,7 +28,8 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 600px) {
   .tools, .search, .search input { width: 100%; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
   .chip { white-space: nowrap; }
   .grid { --gap: 10px; }
   .grid.mosaico { columns: 2 150px; }
