@@ -1,0 +1,45 @@
+<section class="toolbar" aria-label="Controles de la galería">
+  <div class="chips" role="tablist">
+    @for (f of filters; track f.value) {
+      <button type="button" role="tab" class="chip" [class.active]="filter() === f.value"
+              [attr.aria-selected]="filter() === f.value" (click)="filter.set(f.value)">
+        {{ f.label }} <span class="n">{{ counts()[f.value] ?? 0 }}</span>
+      </button>
+    }
+  </div>
+  <div class="tools">
+    <label class="search">
+      <span class="sr-only">Buscar por autor</span>
+      <input type="search" placeholder="Buscar autor o nº…" [value]="search()" (input)="onSearch($event)" />
+    </label>
+    <div class="seg" role="group" aria-label="Disposición">
+      <button type="button" [class.active]="layout() === 'mosaico'" (click)="layout.set('mosaico')">Mosaico</button>
+      <button type="button" [class.active]="layout() === 'cuadricula'" (click)="layout.set('cuadricula')">Cuadrícula</button>
+    </div>
+    <button type="button" class="ghost" (click)="shuffle()" title="Orden aleatorio">⤮ Mezclar</button>
+  </div>
+</section>
+
+<p class="status" aria-live="polite">
+  Mostrando {{ visible().length }} de {{ photos().length }} fotografías · {{ authors() }} autores
+</p>
+
+@if (visible().length) {
+  <div class="grid" [class]="layout()">
+    @for (p of visible(); track p.id; let i = $index) {
+      <app-image-card [photo]="p" [position]="i" [favorite]="favorites().has(p.id)"
+                      (open)="openPhoto($event)" (toggleFavorite)="toggleFavorite($event)" />
+    }
+  </div>
+} @else {
+  <div class="empty">
+    <p>No hay fotografías que coincidan.</p>
+    @if (filter() === 'favoritas') { <p>Pulsa el corazón de una imagen para guardarla aquí.</p> }
+    <button type="button" class="chip active" (click)="filter.set('todas'); search.set('')">Ver todas</button>
+  </div>
+}
+
+@if (selected() !== null) {
+  <app-lightbox [photos]="visible()" [index]="selected()!" (indexChange)="selected.set($event)" [favorites]="favorites()"
+                (closed)="closeViewer()" (toggleFavorite)="toggleFavorite($event)" />
+}

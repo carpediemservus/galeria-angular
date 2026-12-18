@@ -1,0 +1,48 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: rgb(8 8 12 / .92); backdrop-filter: blur(8px); animation: fade .25s ease;
+}
+@keyframes fade { from { opacity: 0; } }
+.dialog { position: relative; width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr auto; outline: none; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; color: #fff; flex-wrap: wrap; }
+.count { font-variant-numeric: tabular-nums; opacity: .8; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.actions button, .actions a {
+  font: inherit; font-size: .88rem; color: #fff; text-decoration: none; cursor: pointer;
+  background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .15); border-radius: 999px; padding: 7px 14px;
+  transition: background .2s;
+}
+.actions button:hover, .actions a:hover { background: rgb(255 255 255 / .22); }
+.actions .on { background: var(--accent); border-color: var(--accent); }
+.actions .close { width: 36px; height: 36px; padding: 0; }
+.stage { position: relative; overflow: hidden; display: grid; place-items: center; padding: 0 70px; min-height: 0; }
+.photo {
+  max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;
+  background-size: cover; background-position: center; box-shadow: 0 20px 60px rgb(0 0 0 / .6);
+  filter: blur(12px); transition: filter .4s ease, transform .35s ease; cursor: zoom-in;
+}
+.photo.ready { filter: none; }
+.photo.next { animation: in-right .35s ease; }
+.photo.prev { animation: in-left .35s ease; }
+@keyframes in-right { from { opacity: 0; transform: translateX(60px) scale(.96); } }
+@keyframes in-left { from { opacity: 0; transform: translateX(-60px) scale(.96); } }
+.stage.zoomed { overflow: auto; place-items: start center; }
+.stage.zoomed .photo { max-width: none; max-height: none; width: 160%; cursor: zoom-out; }
+.spinner {
+  position: absolute; width: 42px; height: 42px; border-radius: 50%; z-index: 2;
+  border: 3px solid rgb(255 255 255 / .2); border-top-color: #fff; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.caption { color: #fff; text-align: center; padding: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.caption span { opacity: .7; }
+.nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%;
+  border: 0; background: rgb(255 255 255 / .12); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; transition: background .2s;
+}
+.nav:hover { background: rgb(255 255 255 / .28); }
+.prev { left: 12px; } .next { right: 12px; }
+@media (max-width: 600px) {
+  .stage { padding: 0 8px; }
+  .nav { top: auto; bottom: 10px; transform: none; width: 44px; height: 44px; }
+  .actions a { display: none; }
+}

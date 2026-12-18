@@ -1,0 +1,36 @@
+<div class="backdrop" (click)="onBackdrop($event)" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+  <div #dialog class="dialog" role="dialog" aria-modal="true" tabindex="-1"
+       [attr.aria-label]="'Fotografía de ' + current().author">
+    <header class="bar">
+      <span class="count">{{ index() + 1 }} / {{ photos().length }}</span>
+      <div class="actions">
+        <button type="button" (click)="zoomed.set(!zoomed())" [attr.aria-pressed]="zoomed()" title="Zoom (Z)">
+          {{ zoomed() ? 'Ajustar' : 'Zoom' }}
+        </button>
+        <button type="button" [class.on]="isFavorite()" (click)="toggleFavorite.emit(current())" title="Favorita (F)">
+          {{ isFavorite() ? '♥ Favorita' : '♡ Favorita' }}
+        </button>
+        <a [href]="current().source" target="_blank" rel="noopener">Ver en Unsplash ↗</a>
+        <button type="button" class="close" (click)="closed.emit()" aria-label="Cerrar (Esc)">✕</button>
+      </div>
+    </header>
+
+    <div class="stage" [class.zoomed]="zoomed()" (click)="onBackdrop($event)">
+      @if (loading()) { <div class="spinner" aria-label="Cargando"></div> }
+      @for (p of [current()]; track p.id) {
+        <img class="photo" [class]="direction()" [class.ready]="!loading()"
+             [src]="src()" [style.background-image]="'url(' + preview() + ')'"
+             [alt]="'Fotografía de ' + p.author" (load)="loading.set(false)"
+             (dblclick)="zoomed.set(!zoomed())" />
+      }
+    </div>
+
+    <footer class="caption">
+      <strong>{{ current().author }}</strong>
+      <span>{{ current().width }} × {{ current().height }} px · Unsplash</span>
+    </footer>
+
+    <button type="button" class="nav prev" (click)="prev()" aria-label="Anterior (←)">‹</button>
+    <button type="button" class="nav next" (click)="next()" aria-label="Siguiente (→)">›</button>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<figure class="card" [style.aspect-ratio]="ratio()" [style.animation-delay.ms]="position() * 40">
+  <button type="button" class="open" (click)="open.emit(photo())"
+          [attr.aria-label]="'Ampliar fotografía de ' + photo().author">
+    <div class="skeleton" aria-hidden="true"></div>
+    <img [src]="src()" [srcset]="srcset()" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw"
+         [alt]="'Fotografía ' + orientation() + ' de ' + photo().author"
+         loading="lazy" decoding="async" (load)="loaded.set(true)" />
+  </button>
+  <figcaption>
+    <span class="author">{{ photo().author }}</span>
+    <span class="meta">{{ photo().width }} × {{ photo().height }} · {{ orientation() }}</span>
+  </figcaption>
+  <button type="button" class="fav" [class.on]="favorite()" (click)="onFavorite($event)"
+          [attr.aria-pressed]="favorite()" [attr.aria-label]="favorite() ? 'Quitar de favoritas' : 'Añadir a favoritas'">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 6 3.6 2.4-2.4 3.8-3.6 6-3.6 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+</figure>

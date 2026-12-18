@@ -1,0 +1,36 @@
+:host { display: block; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.chips, .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip, .seg button, .ghost {
+  font: inherit; font-size: .9rem; cursor: pointer; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px;
+  transition: background .2s, color .2s, border-color .2s, transform .15s;
+}
+.chip:hover, .ghost:hover, .seg button:hover { border-color: var(--accent); }
+.chip:active, .ghost:active { transform: scale(.96); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.n { display: inline-block; min-width: 1.5em; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: rgb(0 0 0 / .2); font-size: .78rem; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; }
+.seg button.active { background: var(--surface-3); color: var(--accent); font-weight: 600; }
+.search input {
+  font: inherit; font-size: .9rem; color: var(--text); width: 200px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; outline: none;
+}
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.status { color: var(--muted); font-size: .88rem; margin: 6px 0 18px; }
+.grid { --gap: 16px; }
+.grid.mosaico { columns: 4 260px; column-gap: var(--gap); }
+.grid.cuadricula { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--gap); }
+.grid.cuadricula app-image-card { margin: 0; }
+.grid.cuadricula ::ng-deep .card { aspect-ratio: 1 / 1 !important; }
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 600px) {
+  .tools, .search, .search input { width: 100%; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chip { white-space: nowrap; }
+  .grid { --gap: 10px; }
+  .grid.mosaico { columns: 2 150px; }
+  .grid.cuadricula { grid-template-columns: repeat(2, 1fr); }
+}
