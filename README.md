@@ -15,6 +15,12 @@ npm install
 npx ng serve
 ```
 
+## Pruebas
+16 pruebas unitarias con Vitest (filtros, búsqueda, favoritas, visor, navegación por teclado y modelo de datos):
+```bash
+npx ng test --watch=false
+```
+
 ## Despliegue
 ```bash
 npx ng deploy --base-href=/galeria-angular/
